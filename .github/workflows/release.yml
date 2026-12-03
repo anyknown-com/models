@@ -37,9 +37,11 @@ jobs:
       - run: pnpm test
       # verify:pack builds dist and packs it.
       - run: pnpm verify:pack
+        env:
+          VERIFIED_TARBALL: ${{ runner.temp }}/models.tgz
 
       # Auth is OIDC: the trusted publisher is bound on npmjs.com to
       # anyknown-com/models, release.yml. No npm credential lives in the repo.
       # pnpm publish is not used: its OIDC support is still open (pnpm/pnpm#9812).
       # Provenance compares package.json repository.url with the signed repo.
-      - run: npm publish --ignore-scripts
+      - run: npm publish --ignore-scripts "$RUNNER_TEMP/models.tgz"

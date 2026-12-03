@@ -1,5 +1,13 @@
 import { execFileSync } from "node:child_process";
-import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync } from "node:fs";
+import {
+  copyFileSync,
+  existsSync,
+  mkdirSync,
+  mkdtempSync,
+  readdirSync,
+  readFileSync,
+  rmSync,
+} from "node:fs";
 import { createRequire } from "node:module";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -111,6 +119,9 @@ try {
 
   console.log(`${packedFiles.length} files in tarball, ${problems.length} problems`);
   process.exitCode = problems.length > 0 ? 1 : 0;
+
+  if (problems.length === 0 && process.env.VERIFIED_TARBALL)
+    copyFileSync(tarball, process.env.VERIFIED_TARBALL);
 } finally {
   rmSync(scratch, { recursive: true, force: true });
 }
